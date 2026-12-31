@@ -27,7 +27,7 @@ button{font:600 16px 'DM Sans',sans-serif;min-height:44px;padding:9px 18px;borde
 </style>
 <header class="top"><a href="#video" aria-label="Inicio"><img src="img/logo.png" alt="SLEEP'N" width="112" height="30"></a><nav aria-label="Secciones"><a href="#vida">Su vida</a><a href="#palacio">El palacio</a><a href="#hotel">El hotel</a><a href="#modelo">En 3D</a><a href="#obra">La obra</a><a href="#cuentas">Diez años</a><a href="#honorarios">Honorarios</a><a href="#legado">El legado</a></nav></header>
 <section class="band" id="video"><div class="in">
- <div class="cab"><h1>Palacio Trinidad Grund</h1><p class="lead">Propuesta de SLEEP'N para que la casa vuelva a abrir su puerta: un hotel de cinco estrellas y 42 habitaciones que no borre nada. <span class="nota" style="color:#4a2c2c">Primera versión, diciembre de 2026. Propuesta para la propiedad.</span></p></div>
+ <div class="cab"><h1>Palacio Trinidad Grund</h1><p class="lead">Propuesta de SLEEP'N para que la casa vuelva a abrir su puerta: un hotel de cinco estrellas y 42 habitaciones que no borre nada. <span class="nota" style="color:#4a2c2c">Primera versión para la propiedad, diciembre de 2026.</span></p></div>
  <div class="cine"><video id="peli" src="palacio-trinidad-grund.mp4" poster="img/poster-dibujo.jpg" preload="metadata" playsinline></video><button class="play" id="play"><b><i></i>La historia de esta casa</b><span>2 min 54 s, con sonido</span></button></div>
  <div class="sub" id="sub" aria-live="off">Las casas también recordamos.</div>
 </div></section>
@@ -120,7 +120,7 @@ button{font:600 16px 'DM Sans',sans-serif;min-height:44px;padding:9px 18px;borde
 
 <script src="plano.js"></script><script src="modelo.js"></script><script src="tiempos.js"></script>
 <script>{
-const $=i=>document.getElementById(i),nf=(x,d=0)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}),mil=x=>nf(Math.round(x/1000)),mm=x=>nf(x/1e6,2)+' M€';
+const $=i=>document.getElementById(i),nf=(x,d=0)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}),mil=x=>nf(Math.round(x/1000)||0),mm=x=>nf(x/1e6,2)+' M€';
 // vídeo
 const v=$('peli'),b=$('play'),s=$('sub');b.onclick=()=>{b.hidden=true;b.style.display='none';v.controls=true;v.play().catch(()=>{})};
 v.addEventListener('timeupdate',()=>{const t=v.currentTime+.15,l=LIN.filter(x=>x[0]<=t).pop();s.textContent=l&&t<l[1]+1.2?l[2]:' '});
